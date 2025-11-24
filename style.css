@@ -1,0 +1,234 @@
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(10, 10, 30, 0.7)),
+    url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXIw5X2jLxfaH00P-dfc1WJnnJ9secvkoW8g&s');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Main App Container */
+.weather-app {
+  position: relative;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border-radius: 25px;
+  padding: 50px 35px;
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.4),
+    0 0 15px rgba(86, 204, 242, 0.2);
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  z-index: 10;
+  animation: fadeInUp 1.2s ease-out;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.weather-app:hover {
+  transform: translateY(-5px) scale(1.01);
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.5),
+    0 0 25px rgba(86, 204, 242, 0.4);
+}
+
+/* Gradient Glow Behind Card */
+.weather-app::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  z-index: -1;
+  background: linear-gradient(135deg, #56ccf2, #2f80ed, #bb6bd9);
+  background-size: 400% 400%;
+  border-radius: 30px;
+  filter: blur(30px);
+  opacity: 0.5;
+  animation: glowingBorder 10s ease infinite;
+}
+
+/* Heading */
+h1 {
+  font-size: 2.2rem;
+  color: #aee1f9;
+  margin-bottom: 25px;
+  letter-spacing: 1.5px;
+}
+
+/* Input Group */
+.input-group {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 5px 10px;
+  margin-bottom: 20px;
+  transition: box-shadow 0.3s ease;
+}
+
+.input-group:hover {
+  box-shadow: 0 0 12px rgba(174, 225, 249, 0.6);
+}
+
+.input-group input[type="text"] {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 12px;
+  font-size: 16px;
+  color: #fff;
+  outline: none;
+}
+
+.input-group input::placeholder {
+  color: #e0e0e0;
+  font-style: italic;
+}
+
+.input-group button {
+  background: linear-gradient(135deg, #56ccf2, #2f80ed);
+  border: none;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+  font-size: 20px;
+}
+
+.input-group button:hover {
+  background: linear-gradient(135deg, #2f80ed, #56ccf2);
+  transform: scale(1.05);
+}
+
+/* Weather Result */
+.weather-result img {
+  width: 120px;
+  margin-top: 20px;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5));
+  animation: popIn 0.5s ease-out;
+}
+
+.temp {
+  font-size: 3rem;
+  margin: 15px 0 5px 0;
+  color: #aee1f9;
+  font-weight: bold;
+  text-shadow: 0 0 10px #aee1f988;
+}
+
+.description {
+  font-size: 1.2rem;
+  text-transform: capitalize;
+  margin-bottom: 20px;
+  color: #f9f9f9;
+}
+
+.details {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #e2eafc;
+}
+
+/* Error Message */
+.error {
+  margin-top: 20px;
+  color: #ff6b6b;
+  font-weight: bold;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  margin: 30px auto;
+  border: 6px solid rgba(255, 255, 255, 0.2);
+  border-top: 6px solid #56ccf2;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+/* Date and Time */
+.datetime-location {
+  margin-bottom: 20px;
+  font-size: 1rem;
+  color: #d0ecff;
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.4);
+}
+
+#datetime {
+  margin-bottom: 5px;
+}
+
+/* Animations */
+@keyframes glowingBorder {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeInUp {
+  from {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive for Mobile */
+@media (max-width: 400px) {
+  .weather-app {
+    padding: 30px 20px;
+  }
+
+  .temp {
+    font-size: 2.2rem;
+  }
+}
+
+/* Accessibility: Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
